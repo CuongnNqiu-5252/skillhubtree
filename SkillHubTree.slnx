@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SkillHubTree.Api/SkillHubTree.Api.csproj" />
+  </Folder>
+</Solution>

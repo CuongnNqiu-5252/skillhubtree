@@ -1,0 +1,20 @@
+# .NET build outputs
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# IDE / Editors
+.vs/
+.vscode/
+.idea/
+
+# Environment & Secrets
+.env
+.env.*
+appsettings.Local.json
+
+# OS files
+.DS_Store
+Thumbs.db
