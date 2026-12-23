@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using SkillHubTree.Api.Common;
 using SkillHubTree.Api.Data;
 using SkillHubTree.Api.DTOs.Users;
 using SkillHubTree.Api.Models;
@@ -15,7 +16,7 @@ public class AuthService(AppDbContext appDbContext, IJwtService jwtService, ICur
             u => u.Email == normalizedEmail || u.Username == username, ct);
         if (exists)
         {
-            throw new InvalidOperationException("Email hoặc Username đã tồn tại.");
+            throw new ConflictException("Email hoặc Username đã tồn tại.");
         }
         var passwordHash = BCrypt.Net.BCrypt.HashPassword(request.Password);
         User user = new User
@@ -36,7 +37,7 @@ public class AuthService(AppDbContext appDbContext, IJwtService jwtService, ICur
             .FirstOrDefaultAsync(u => u.Id == userId, ct);
         if(user is null)
         {
-            throw new InvalidOperationException("Không tìm thấy người dùng");
+            throw new NotFoundException("Không tìm thấy người dùng");
         }
         return new UserProfileResponse(
             user.Id, user.Username, user.Email, user.TotalXp, user.Level, user.CreatedAt);
@@ -48,7 +49,7 @@ public class AuthService(AppDbContext appDbContext, IJwtService jwtService, ICur
         var user = await appDbContext.Users.FirstOrDefaultAsync(u => u.Email == normalizedEmail, ct);
         if (user is null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
         {
-            return null;
+            throw new UnauthorizedAccessException("Email hoặc mật khẩu không đúng.");
         }
         var accessToken = jwtService.GenerateAccessToken(user);
         LoginResponse response = new LoginResponse(accessToken, string.Empty);

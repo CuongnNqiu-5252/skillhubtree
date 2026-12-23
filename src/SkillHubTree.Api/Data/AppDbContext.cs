@@ -74,6 +74,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             entity.Property(r => r.Title).HasMaxLength(150).IsRequired();
             entity.Property(r => r.Type).HasConversion<string>();
             entity.Property(r => r.Url).HasMaxLength(500);
+            entity.Property(r=> r.FileKey).HasMaxLength(500);
+            entity.Property(r=>r.FileName).HasMaxLength(255);
+            entity.Property(r=>r.ContentType).HasMaxLength(100);
         });
     }
 }

@@ -6,7 +6,8 @@ public enum ResourceType
     Video,
     Course,
     Documentation,
-    Note
+    Note,
+    File
 }
 
 public class SkillResource
@@ -18,5 +19,9 @@ public class SkillResource
     public ResourceType Type { get; set; }
     public string? Url { get; set; }
     public string? NoteContent { get; set; }
+    public string? FileKey {get; set;}
+    public string? FileName {get;set;}
+    public string? ContentType {get;set;}
+    public long? FileSizeBytes{get; init;} 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

@@ -17,15 +17,4 @@ public class SkillTree
     public List<SkillNode> Nodes { get; set; } = [];
     public List<SkillEdge> Edges { get; set; } = [];
 
-    public bool findNode(Guid nodeId)
-    {
-        foreach(SkillNode node in this.Nodes)
-        {
-            if(node.Id == node.Id)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
 }
