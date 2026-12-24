@@ -18,3 +18,8 @@ appsettings.Local.json
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local planning / agent docs
+SPEC.md
+PRODUCT_IDEAS.md
+web/AGENTS.md
